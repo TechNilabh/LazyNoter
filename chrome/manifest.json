@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "LazyNoter",
+  "version": "1.0",
+  "description": "Smart AI Meeting Summarizer with Gesture Bookmarks",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "tabs",
+    "storage"
+  ],
+  "host_permissions": [
+    "*://meet.google.com/*",
+    "*://zoom.us/*"
+  ],
+  "background": {
+    "service_worker": "background.ts"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "icons": {
+    "16": "icons/logo16.jpg",
+    "48": "icons/logo48.png",
+    "128": "icons/logo128.jpg"
+  },
+  "commands": {
+    "summarize-meeting": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+S"
+      },
+      "description": "Summarize current meeting"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["*.js", "*.css"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
